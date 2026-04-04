@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchProducts } from '../features/products/productSlice'
+import { addToCart } from '../features/cart/cartSlice'
 
 const ProductList = () => {
 	const dispatch= useDispatch()
@@ -17,6 +18,7 @@ useEffect(()=>{
 		<div key={item.id}>
 			<h3>{item.title}</h3>
 			<p>{item.price}</p>
+			<button onClick={()=> dispatch(addToCart(item))}>Add to cart</button>
 		</div>
 	  ))}
 	</div>

@@ -11,3 +11,10 @@ export const registerSchema= yup.object({
 	email: yup.string().required("Email is required"),
 	password: yup.string().required("Password is required").min(6, "Minimum characters are 6 ")
 })
+
+export const sellSchema= yup.object({
+	title: yup.string().required("Title is mandatory").min(6, "Minimum characters are 6"),
+	price: yup.number().typeError("Price must be a number").required("Price is required").min(1, "Minimum price is 1"),
+	category: yup.string().required("Category is required"),
+	description: yup.string().required("Description is required").min(10, "Minimum characters are 10"),
+})
