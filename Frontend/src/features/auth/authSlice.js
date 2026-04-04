@@ -1,4 +1,4 @@
-import { createAsyncThunk } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { loginAPI, registerAPI } from "./authAPI";
 
 
@@ -34,7 +34,7 @@ export const registerUser= createAsyncThunk(
 
 const authSlice= createSlice({
 	name: "auth",
-	initalState: {
+	initialState: {
 		user: null,
 		token: localStorage.getItem("token") || null,
 		loading: false,
