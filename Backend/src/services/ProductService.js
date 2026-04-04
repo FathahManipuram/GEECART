@@ -39,3 +39,20 @@ export const deleteProductService = async(productId, userId)=>{
 	return {message: "Product deleted successfully"}
 
 }
+
+
+//filter/search
+export const getQueryProductService= async(filters)=>{
+	const {search, category}= filters
+	let query= {isSold: false}
+
+	if(search){
+		query.title= {$regex: search, options:"i"}
+	}
+
+	if(category){
+		query.category= category
+	}
+
+	return await Product.find(query)
+}

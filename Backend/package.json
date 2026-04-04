@@ -6,7 +6,6 @@
   "scripts": {
     "test": "echo \"Error: no test spe cified\" && exit 1",
     "dev": "nodemon server.js"
-
   },
   "keywords": [],
   "author": "",
@@ -14,11 +13,14 @@
   "type": "module",
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.9.0",
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.3.3"
+    "mongoose": "^9.3.3",
+    "multer": "^2.1.1",
+    "multer-storage-cloudinary": "^4.0.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

@@ -5,6 +5,10 @@ const productSchema= new mongoose.Schema({
 	title: String,
 	price: Number,
 	category: String,
+	image: {
+		type: String,
+		required: true
+	},
 	isSold: {
 		type: Boolean,
 		default: false

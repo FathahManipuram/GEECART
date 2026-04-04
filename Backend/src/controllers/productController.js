@@ -1,10 +1,11 @@
 import User from "../models/User.js"
-import { createProductService, deleteProductService, getProductService, updateProductService } from "../services/ProductService.js"
+import { createProductService, deleteProductService, getProductService, getQueryProductService, updateProductService } from "../services/ProductService.js"
 
 //Create
 export const createProduct= async(req, res, next)=>{
 	try{
-		const product= await createProductService(req.body, req.user.id)
+		const imageUrl= req.file.path
+		const product= await createProductService({...req.body, image: imageUrl}, req.user.id)
 		res.json(product)
 	} catch(error){
 		next(error)
@@ -45,6 +46,19 @@ export const deleteProduct= async(req, res, next)=>{
 			req.user.id
 		);
 		res.json(result)
+	}catch(error){
+		next(error)
+	}
+}
+
+
+
+//search/filter
+export const getQueryProducts= async(req, res, next)=>{
+	try{
+		const {search, category}=req.body
+		const products= await getQueryProductService({search, category})
+		res.status(200).json(products)
 	}catch(error){
 		next(error)
 	}

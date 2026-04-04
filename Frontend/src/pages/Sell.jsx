@@ -12,7 +12,16 @@ const Sell = () => {
 	})
 
 	const onSubmit=(data)=>{
-		dispatch(createProduct(data))
+		const formData= new FormData()
+		Object.keys(data).forEach((key)=>{
+			if(key==="image" && data[key][0]){
+				formData.append(key, data[key][0])
+			}else{
+				formData.append(key, data[key])
+			}
+			
+		})
+		dispatch(createProduct(formData))
 	} 
 
   return (
@@ -24,6 +33,7 @@ const Sell = () => {
 		<p>{errors.category?.message}</p>
 		<input {...register("price")} placeholder='Price' />
 		<p>{errors.price?.message}</p>
+		<input type="file" accept='image/jpeg, image/jpg' {...register("image")} />
 		<input {...register("description")} placeholder='Description' />
 		<p>{errors.description?.message}</p>
 

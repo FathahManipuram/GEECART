@@ -1,12 +1,13 @@
 import {Router} from 'express'
 import { createProduct, deleteProduct, getProducts, updateProduct } from '../controllers/productController.js';
 import { protect } from '../middleware/authMiddleware.js';
+import upload from '../middleware/uploadMiddleware.js';
 
 
 const router= Router();
 
 //Create
-router.post("/", protect, createProduct)
+router.post("/", protect, upload.single("image"), createProduct)
 
 //Get
 router.get("/", getProducts)
@@ -19,3 +20,4 @@ router.delete("/:id", protect, deleteProduct)
 
 
 export default router
+
