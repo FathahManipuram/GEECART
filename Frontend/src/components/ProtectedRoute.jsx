@@ -1,11 +1,23 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
-import {Outlet, Navigate } from 'react-router-dom'
+import {Navigate } from 'react-router-dom'
+import Navbar from './Navbar'
 
-const ProtectedRoute = () => {
+const ProtectedRoute = ({children}) => {
 	const {token}= useSelector((state)=> state.auth)
   
-  return token ? <Outlet/> : <Navigate to="/login" />
+
+  if(!token){
+ <Navigate to="/login" />
+	}
+  return (
+	<>
+  <Navbar/>
+{children}
+	</>
+  )
+  
+
 }
 
 export default ProtectedRoute

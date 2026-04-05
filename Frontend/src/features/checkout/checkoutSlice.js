@@ -25,7 +25,7 @@ const checkoutSlice= createSlice({
 		.addCase(checkout.fulfilled, (state, action)=> {
 			state.status="success"
 		})
-		,addCase(checkout.rejected,(state)=>{
+		.addCase(checkout.rejected,(state)=>{
 			state.error= action.error.message
 		})
 	}

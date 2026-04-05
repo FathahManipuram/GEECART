@@ -15,9 +15,14 @@ const user= await User.findOne({email})
 			throw new Error("Invalid email or password")
 		}
 
-		const token= await generateToken(user._id)
+		const token= generateToken(user._id)
 
-		return {user, token};
+		return {user:{
+			id: user._id,
+			name: user.name,
+			email: user.email,
+			role: user.role
+		}, token};
 	
 }
 
@@ -41,7 +46,7 @@ export const registerService = async ({name, email, password})=>{
 	
 			return {
 				user: {
-					_id: user._id,
+					id: user._id,
 					name: user.name,
 					email: user.email,
 					role: user.role

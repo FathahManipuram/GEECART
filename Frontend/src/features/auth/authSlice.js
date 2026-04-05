@@ -9,9 +9,10 @@ export const loginUser= createAsyncThunk(
 	async (data, thunkAPI)=>{
 try{
 const res= await loginAPI(data)
+console.log("created")
 return res.data;
 }catch(err){
-	return thunkAPI.rejectWithValue(err.response.data.message)
+	return thunkAPI.rejectWithValue(err.response?.data?.message||err.message)
 }
 	}
 )
@@ -23,9 +24,10 @@ export const registerUser= createAsyncThunk(
 	async(data, thunkAPI)=>{
 		try{
 			const res= await registerAPI(data);
+			console.log(res.data)
 			return res.data
 		}catch(err){
-			return thunkAPI.rejectWithValue(err.response.data.message)
+			return thunkAPI.rejectWithValue(err.response?.data?.message || err.message)
 		}
 	}
 )
@@ -42,8 +44,8 @@ const authSlice= createSlice({
 	},
 	reducers:{
 		logout:(state)=>{
-			state.user=null,
-			state.token= null,
+			state.user=null;
+			state.token= null;
 			localStorage.removeItem("token");
 		}
 	},
@@ -53,6 +55,7 @@ const authSlice= createSlice({
 
 		.addCase(loginUser.pending,(state)=>{
 			state.loading= true;
+			state.error= null
 		})
 		.addCase(loginUser.fulfilled,(state, action)=>{
 			state.loading= false,
@@ -66,10 +69,19 @@ const authSlice= createSlice({
 		})
 
 		//register
-		.addCase(registerUser.pending, (state, action)=>{
+		.addCase(registerUser.pending, (state)=>{
+			state.loading= true;
+			state.error= null
+		})
+		.addCase(registerUser.fulfilled, (state, action)=>{
+			state.loading= false;
 			state.user= action.payload.user;
 			state.token= action.payload.token;
 			localStorage.setItem("token", action.payload.token)
+		})
+		.addCase(registerUser.rejected, (state, action)=>{
+			state.loading= false;
+			state.error= action.payload
 		})
 
 	}

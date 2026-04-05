@@ -1,3 +1,4 @@
+import API from "../../services/axios"
 
 
 export const loginAPI= (data)=> API.post("/auth/login", data)
